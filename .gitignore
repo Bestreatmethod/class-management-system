@@ -1,0 +1,27 @@
+# ===== 敏感配置与密钥（本地私有，切勿提交）=====
+.env
+backend/.env
+*.env
+!*.env.example
+
+# ===== 本地数据库与上传文件 =====
+*.db
+backend/instance/
+backend/uploads/
+backend/app/test_uploads/
+
+# ===== 依赖与构建产物 =====
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# ===== 项目内部跟进文档（含本地账号信息，仅本地保存）=====
+.workbuddy/
+项目进度.md
+
+# ===== 演示材料（非源码）=====
+班级事务管理系统演示/
+*.pptx

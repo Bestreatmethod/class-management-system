@@ -1,0 +1,31 @@
+[Unit]
+Description=Class Management System (Gunicorn)
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/class-management/backend
+
+# 让 gunicorn.conf.py 里的 APP_ROOT 指向实际部署路径
+Environment=APP_ROOT=/opt/class-management
+
+# .env 存放数据库口令与密钥；权限应为 640 root:www-data（见 deploy.sh）
+EnvironmentFile=/opt/class-management/backend/.env
+
+ExecStart=/opt/class-management/backend/.venv/bin/gunicorn -c /opt/class-management/deploy/gunicorn.conf.py wsgi:app
+ExecReload=/bin/kill -s HUP $MAINPID
+
+Restart=always
+RestartSec=3
+KillMode=mixed
+TimeoutStopSec=30
+
+# systemd 自动创建 /run/class-management，供 gunicorn pidfile 使用
+RuntimeDirectory=class-management
+RuntimeDirectoryMode=0755
+
+[Install]
+WantedBy=multi-user.target
